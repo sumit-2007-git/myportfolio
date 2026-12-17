@@ -12,7 +12,7 @@ A fast, dynamic, single-page portfolio website for **Sumit Kumar** (B.Tech Compu
 ## ✨ Features
 
 - **Corporate Architectural Navigation**: Measurement-driven responsive header (`Site-Wide Inline` on desktop, `Native Popover` on mobile) with scroll-spy section highlighting.
-- **Full Scrolling Multi-Section Layout**: Alternating dark-charcoal and crisp light/stone bands inspired by Solcon corporate styling (`Outfit` + `Poppins` typography & high-contrast orange accents).
+- **Full Scrolling Multi-Section Layout**: Airy light porcelain & soft blush-pink sections (`Outfit` + `Poppins` typography & high-contrast pastel rose accents).
 - **Dedicated Stats & Live Analytics**: Live GitHub statistics, language analytics, contribution streak, and LeetCode performance cards.
 - **Zero-Database Direct Dispatch**: Contact form sends messages directly to `sumitkeshri.1237373@gmail.com` with zero database or backend servers.
 - **Form Reset & Multiple Messages**: Built-in Reset button and "Send Another Message" feature.

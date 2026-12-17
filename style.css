@@ -1,7 +1,6 @@
 /* ==========================================================
-   Sumit Kumar - Corporate Portfolio Stylesheet
-   Inspired by Solcon Industries (solcon.co.in)
-   Palette: Industrial Charcoal • Crisp Stone/White • Vibrant Orange
+   Sumit Kumar - Light Blush & Soft Rose Portfolio Stylesheet
+   Palette: Crisp Porcelain • Soft Blush • Pastel Rose Pink • Deep Ink
    Typography: Outfit (Display) • Poppins (Body) • JetBrains Mono
    ========================================================== */
 
@@ -50,61 +49,54 @@
 @layer tokens {
   :root {
     --in-oklab: ;
-    color-scheme: light dark;
+    color-scheme: light;
 
-    /* Solcon Corporate Color System */
-    --bg-dark-deep: #0e0f12;
-    --bg-dark: #141519;
-    --bg-dark-elevated: #1c1e24;
-    --bg-dark-card: #191b20;
-    --border-dark: rgba(255, 255, 255, 0.12);
+    /* Light Blush & Soft Pink Design System */
+    --bg-page: #ffffff;
+    --bg-blush: #fdf4f8;
+    --bg-blush-strong: #fce8f1;
+    --bg-stone: #f8eff3;
+    --bg-card: #ffffff;
+    --border-soft: #eddbe3;
+    --border-pink: #f5b8d4;
 
-    --bg-light: #ffffff;
-    --bg-light-soft: #f7f7f5;
-    --bg-stone: #eeeeec;
-    --border-light: #dcdcd7;
-
-    /* Brand Orange — high-contrast accessible shades */
-    --orange-primary: #d94e0f;
-    --orange-primary-hover: #bd4109;
-    --orange-vivid: #f26522;
-    --orange-bright: #ff7a33;
-    --orange-dark-text: #b83d06;
+    /* Soft Pink & Accessible Rose Tokens */
+    --pink-tint: #fce7f0;
+    --pink-pastel: #fbcfe8;
+    --pink-soft: #f9a8d4;
+    --pink-vivid: #f472b6;
+    --pink-accent: #ec4899;
+    --pink-display: #db2777;
+    --rose-ink: #9d174d;
+    --berry-ink: #3d0f26;
 
     /* Text Neutrals */
-    --text-on-dark: #f4f5f7;
-    --text-on-dark-muted: #c2c7d0;
-    --text-on-dark-dim: #9aa1ad;
-
-    --text-on-light: #121316;
-    --text-on-light-muted: #4b5262;
-    --text-on-light-dim: #5d6475;
-
-    --emerald-on-dark: #34d399;
-    --emerald-on-light: #047857;
+    --text-main: #1c161b;
+    --text-muted: #524650;
+    --text-dim: #685a66;
+    --emerald-text: #047857;
 
     /* Fonts */
     --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Type Scale (max <= 2.5x min for WCAG 1.4.4 zoom compliance) */
-    --text-hero: clamp(2.35rem, 1.5rem + 3.2vw, 4.4rem);
-    --text-h2: clamp(1.75rem, 1.25rem + 2vw, 2.85rem);
+    /* Fluid Typography (max <= 2.5x min for WCAG 1.4.4 zoom) */
+    --text-hero: clamp(2.35rem, 1.5rem + 3.2vw, 4.35rem);
+    --text-h2: clamp(1.75rem, 1.25rem + 2vw, 2.8rem);
     --text-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
 
     /* Radii & Shadows */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 18px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
     --radius-pill: 9999px;
 
-    --shadow-card-light: 0 8px 28px rgba(18, 19, 22, 0.06);
-    --shadow-card-hover: 0 18px 40px rgba(18, 19, 22, 0.11);
-    --shadow-card-dark: 0 16px 36px rgba(0, 0, 0, 0.45);
-    --shadow-orange: 0 8px 24px rgba(217, 78, 15, 0.32);
+    --shadow-card: 0 8px 28px rgba(157, 23, 77, 0.06);
+    --shadow-card-hover: 0 18px 38px rgba(157, 23, 77, 0.12);
+    --shadow-pink: 0 6px 20px rgba(236, 72, 153, 0.22);
 
-    --space-section: clamp(3.75rem, 3rem + 3vw, 5.75rem);
+    --space-section: clamp(3.75rem, 3rem + 3vw, 5.5rem);
     --header-height: 4.75rem;
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
@@ -133,8 +125,8 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.65;
-    color: var(--text-on-dark);
-    background-color: var(--bg-dark);
+    color: var(--text-main);
+    background-color: var(--bg-page);
     overflow-x: clip;
     text-align: start;
   }
@@ -148,6 +140,7 @@
     line-height: 1.15;
     letter-spacing: -0.02em;
     text-wrap: balance;
+    color: var(--text-main);
   }
 
   p {
@@ -164,7 +157,7 @@
   }
 
   :where(a:any-link, button, input, textarea, [tabindex='-1']):focus-visible {
-    outline: 3px solid var(--orange-vivid);
+    outline: 3px solid var(--pink-display);
     outline-offset: 3px;
   }
 
@@ -176,7 +169,7 @@
 
 @layer components {
   /* ==========================================
-     Buttons (Solcon Pill + Corporate Outline)
+     Buttons (Soft Pastel Pink + Crisp Outline)
      ========================================== */
   .btn {
     display: inline-flex;
@@ -210,36 +203,28 @@
   }
 
   .btn-primary {
-    background-color: var(--orange-primary);
-    color: #ffffff;
-    box-shadow: var(--shadow-orange);
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-pastel) 0%, var(--pink-soft) 100%);
+    color: var(--berry-ink);
+    border-color: var(--pink-vivid);
+    box-shadow: var(--shadow-pink);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--orange-primary-hover);
-  }
-
-  .btn-outline-light {
-    background-color: rgba(255, 255, 255, 0.04);
-    color: var(--text-on-dark);
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-
-  .btn-outline-light:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: var(--orange-vivid);
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-soft) 0%, var(--pink-vivid) 100%);
+    border-color: var(--pink-accent);
+    color: #260717;
   }
 
   .btn-outline-dark {
-    background-color: transparent;
-    color: var(--text-on-light);
-    border-color: #b4b6be;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: #d9c3ce;
   }
 
   .btn-outline-dark:hover:not(:disabled) {
-    background-color: var(--bg-dark);
-    color: #ffffff;
-    border-color: var(--bg-dark);
+    background-color: var(--pink-tint);
+    border-color: var(--pink-accent);
+    color: var(--rose-ink);
   }
 
   .btn-sm {
@@ -255,16 +240,16 @@
   }
 
   /* ==========================================
-     Corporate Site Header & Popover Navigation
+     Light Frosted Site Header & Popover Nav
      ========================================== */
   .site-header {
     position: sticky;
     inset-block-start: 0;
     z-index: 1000;
-    background-color: rgba(18, 19, 22, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-block-end: 1px solid var(--border-dark);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-block-end: 1px solid var(--border-soft);
   }
 
   .header-inner {
@@ -284,7 +269,7 @@
     transition: none !important;
   }
 
-  /* Brand Wordmark (Solcon-inspired emblem + horizontal-rule subtitle) */
+  /* Brand Wordmark */
   .brand-logo {
     display: inline-flex;
     align-items: center;
@@ -295,7 +280,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--text-main);
   }
 
   .brand-text-group {
@@ -308,7 +293,7 @@
     font-size: 1.15rem;
     font-weight: 900;
     letter-spacing: 0.04em;
-    color: #ffffff;
+    color: var(--text-main);
     line-height: 1.05;
   }
 
@@ -318,9 +303,9 @@
     gap: 0.35rem;
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
-    color: var(--orange-bright);
+    color: var(--rose-ink);
     margin-block-start: 0.15rem;
   }
 
@@ -329,7 +314,7 @@
     content: '';
     inline-size: 10px;
     block-size: 1px;
-    background-color: rgba(255, 255, 255, 0.35);
+    background-color: var(--pink-soft);
   }
 
   /* Narrow Popover Menu Button */
@@ -347,17 +332,17 @@
     padding-block: 0.45rem;
     padding-inline: 0.95rem;
     border-radius: var(--radius-pill);
-    background-color: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #ffffff;
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--berry-ink);
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
   }
 
   .menu-button:hover {
-    border-color: var(--orange-vivid);
+    background-color: var(--pink-pastel);
   }
 
   .site-menu {
@@ -373,15 +358,15 @@
     margin-block-start: 0.5rem;
     padding: 0.85rem;
     overflow: auto;
-    background-color: var(--bg-dark-elevated);
-    color: var(--text-on-dark);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-pink);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card-dark);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .site-menu::backdrop {
-    background-color: rgba(10, 11, 14, 0.55);
+    background-color: rgba(28, 22, 27, 0.28);
   }
 
   @supports not selector(:popover-open) {
@@ -407,20 +392,20 @@
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 0.92rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
     position: relative;
     transition: color var(--transition-fast), background-color var(--transition-fast);
   }
 
   .nav-link:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    background-color: var(--pink-tint);
   }
 
   .nav-link[aria-current='page'] {
-    color: #ffffff;
-    background-color: rgba(242, 101, 34, 0.16);
-    box-shadow: inset 3px 0 0 var(--orange-vivid);
+    color: var(--rose-ink);
+    background-color: var(--pink-tint);
+    box-shadow: inset 3px 0 0 var(--pink-accent);
   }
 
   .nav-count {
@@ -429,15 +414,15 @@
     font-weight: 700;
     padding: 0.1rem 0.45rem;
     border-radius: var(--radius-pill);
-    background-color: rgba(242, 101, 34, 0.22);
-    color: var(--orange-bright);
-    border: 1px solid rgba(242, 101, 34, 0.45);
+    background-color: var(--pink-pastel);
+    color: var(--berry-ink);
+    border: 1px solid var(--pink-soft);
   }
 
   .menu-cta-item {
     margin-block-start: 0.4rem;
     padding-block-start: 0.55rem;
-    border-block-start: 1px solid var(--border-dark);
+    border-block-start: 1px solid var(--border-soft);
   }
 
   .menu-cta-item .btn {
@@ -455,7 +440,7 @@
     display: none;
     align-items: center;
     gap: 0.6rem;
-    color: var(--text-on-dark);
+    color: var(--text-main);
   }
 
   .quick-icon {
@@ -465,8 +450,9 @@
     inline-size: 36px;
     block-size: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: var(--orange-bright);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     font-size: 0.9rem;
   }
 
@@ -478,21 +464,21 @@
 
   .quick-label {
     font-size: 0.7rem;
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
   }
 
   .quick-value {
     font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-main);
   }
 
   .header-cta-btn {
     display: none;
   }
 
-  @media (min-width: 1120px) {
+  @media (min-width: 1320px) {
     .header-contact-quick {
       display: inline-flex;
     }
@@ -504,7 +490,7 @@
     }
   }
 
-  /* Wide Layout: Inline Navigation (Controlled by ResizeObserver) */
+  /* Wide Layout: Inline Navigation */
   .site-header.is-wide {
     .menu-button {
       display: none;
@@ -534,13 +520,13 @@
     .nav-link {
       min-block-size: 36px;
       padding-block: 0.4rem;
-      padding-inline: 0.75rem;
+      padding-inline: 0.78rem;
       border-radius: var(--radius-sm);
     }
 
     .nav-link[aria-current='page'] {
-      background-color: transparent;
-      box-shadow: inset 0 -2.5px 0 var(--orange-vivid);
+      background-color: var(--pink-tint);
+      box-shadow: inset 0 -2.5px 0 var(--pink-accent);
     }
 
     .menu-cta-item {
@@ -549,26 +535,27 @@
   }
 
   /* ==========================================
-     Alternating Architectural Bands
+     Alternating Light & Soft Blush Sections
      ========================================== */
-  .dark-band {
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
+  .light-band {
+    background-color: var(--bg-page);
+    color: var(--text-main);
   }
 
-  .light-band {
-    background-color: var(--bg-light-soft);
-    color: var(--text-on-light);
+  .blush-band {
+    background-color: var(--bg-blush);
+    color: var(--text-main);
   }
 
   .stone-band {
     background-color: var(--bg-stone);
-    color: var(--text-on-light);
+    color: var(--text-main);
   }
 
   .section-band {
     padding-block: var(--space-section);
     position: relative;
+    border-block-start: 1px solid var(--border-soft);
   }
 
   .section-header {
@@ -583,78 +570,46 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--orange-dark-text);
-    background-color: color-mix(in oklab, var(--orange-vivid) 13%, transparent);
-    border: 1px solid color-mix(in oklab, var(--orange-vivid) 35%, transparent);
-    padding: 0.28rem 0.75rem;
-    border-radius: var(--radius-sm);
+    color: var(--rose-ink);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    padding: 0.28rem 0.78rem;
+    border-radius: var(--radius-pill);
     margin-block-end: 0.85rem;
-  }
-
-  .section-tag.tag-dark {
-    color: var(--orange-bright);
-    background-color: rgba(242, 101, 34, 0.14);
-    border-color: rgba(242, 101, 34, 0.42);
   }
 
   .section-title {
     font-size: var(--text-h2);
+    color: var(--text-main);
     margin-block-end: 0.75rem;
-  }
-
-  .light-band .section-title,
-  .stone-band .section-title {
-    color: var(--text-on-light);
-  }
-
-  .dark-band .section-title {
-    color: #ffffff;
   }
 
   .section-subtitle {
     font-size: 1.02rem;
     max-inline-size: 60ch;
-  }
-
-  .light-band .section-subtitle,
-  .stone-band .section-subtitle {
-    color: var(--text-on-light-muted);
-  }
-
-  .dark-band .section-subtitle {
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
   }
 
   /* ==========================================
-     Section 1: Hero Banner (Solcon Concrete Charcoal + Orange)
+     Section 1: Airy Light Blush Hero
      ========================================== */
   .hero-section {
     position: relative;
-    padding-block: clamp(3rem, 2rem + 3vw, 4.75rem) 0;
+    padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem) 0;
     overflow: hidden;
-    background-color: var(--bg-dark-deep);
-    background-image:
-      radial-gradient(ellipse 75% 60% at 78% 28%, rgba(242, 101, 34, 0.16), transparent 65%),
-      radial-gradient(circle at 18% 82%, rgba(255, 255, 255, 0.05), transparent 50%),
-      linear-gradient(180deg var(--in-oklab), #141519 0%, #0e0f12 100%);
+    background:
+      radial-gradient(ellipse 65% 55% at 85% 20%, rgba(244, 114, 182, 0.18), transparent 65%),
+      radial-gradient(circle at 12% 75%, rgba(251, 207, 232, 0.35), transparent 55%),
+      linear-gradient(170deg var(--in-oklab), #ffffff 0%, #fdf4f8 55%, #fcebf2 100%);
   }
 
   .hero-texture {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.22;
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.03) 0 1px,
-        transparent 1px 44px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.03) 0 1px,
-        transparent 1px 44px
-      );
+    opacity: 0.55;
+    background-image: radial-gradient(circle, rgba(236, 72, 153, 0.14) 1.25px, transparent 1.25px);
+    background-size: 28px 28px;
   }
 
   .hero-grid {
@@ -671,23 +626,25 @@
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.4rem 1rem;
-    border: 1px solid rgba(255, 122, 51, 0.45);
-    background-color: rgba(242, 101, 34, 0.1);
+    padding: 0.4rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-pink);
+    background-color: rgba(255, 255, 255, 0.85);
     font-family: var(--font-display);
     font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #ffffff;
+    letter-spacing: 0.12em;
+    color: var(--rose-ink);
     margin-block-end: 1.35rem;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.08);
   }
 
   .status-dot {
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
-    background-color: var(--orange-vivid);
-    box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.28);
+    background-color: var(--pink-accent);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -698,13 +655,13 @@
 
   @keyframes pulse-ring {
     0% {
-      box-shadow: 0 0 0 0 rgba(242, 101, 34, 0.7);
+      box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55);
     }
     70% {
-      box-shadow: 0 0 0 9px rgba(242, 101, 34, 0);
+      box-shadow: 0 0 0 9px rgba(236, 72, 153, 0);
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(242, 101, 34, 0);
+      box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
     }
   }
 
@@ -712,19 +669,20 @@
     font-size: var(--text-hero);
     font-weight: 900;
     line-height: 1.03;
-    letter-spacing: -0.015em;
-    color: #ffffff;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
     margin-block-end: 1rem;
   }
 
   .hero-title .accent-word {
-    color: var(--orange-vivid);
+    color: var(--pink-display);
   }
 
   .hero-accent-rule {
-    inline-size: min(320px, 75%);
+    inline-size: min(300px, 75%);
     block-size: 4px;
-    background: linear-gradient(90deg, var(--orange-vivid) 0%, rgba(242, 101, 34, 0.15) 100%);
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--pink-accent) 0%, var(--pink-pastel) 100%);
     margin-block-end: 1.25rem;
   }
 
@@ -732,23 +690,23 @@
     font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-main);
     margin-block-end: 1rem;
     min-block-size: 1.9rem;
   }
 
   .role-prefix {
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
     font-weight: 500;
     margin-inline-end: 0.4rem;
   }
 
   .typewriter-text {
-    color: var(--orange-bright);
+    color: var(--rose-ink);
   }
 
   .hero-description {
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
     max-inline-size: 56ch;
     margin-block-end: 1.5rem;
   }
@@ -765,11 +723,11 @@
     align-items: center;
     gap: 0.7rem;
     font-size: 0.95rem;
-    color: var(--text-on-dark);
+    color: var(--text-main);
   }
 
   .hero-highlights i {
-    color: var(--orange-bright);
+    color: var(--pink-display);
     inline-size: 18px;
     text-align: center;
   }
@@ -791,7 +749,7 @@
 
   .social-label {
     font-size: 0.88rem;
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
     margin-inline-end: 0.25rem;
   }
 
@@ -802,21 +760,22 @@
     inline-size: 42px;
     block-size: 42px;
     border-radius: var(--radius-sm);
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: var(--text-on-dark);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    color: var(--text-main);
     font-size: 1.05rem;
+    box-shadow: 0 2px 8px rgba(157, 23, 77, 0.05);
     transition: border-color var(--transition-fast), background-color var(--transition-fast),
       color var(--transition-fast);
   }
 
   .hero-socials a:hover {
-    border-color: var(--orange-vivid);
-    background-color: rgba(242, 101, 34, 0.16);
-    color: var(--orange-bright);
+    border-color: var(--pink-accent);
+    background-color: var(--pink-tint);
+    color: var(--rose-ink);
   }
 
-  /* Portrait Showcase */
+  /* Portrait Showcase (Airy Light Frame) */
   .hero-visual {
     display: flex;
     justify-content: center;
@@ -829,11 +788,11 @@
 
   .portrait-frame {
     position: relative;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 101, 34, 0.25);
-    background-color: var(--bg-dark-elevated);
+    border: 3px solid #ffffff;
+    box-shadow: 0 22px 46px rgba(157, 23, 77, 0.14), 0 0 0 1px var(--border-pink);
+    background-color: var(--bg-card);
   }
 
   .portrait-frame img {
@@ -845,14 +804,18 @@
 
   .portrait-caption {
     position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
+    inset-inline: 0.65rem;
+    inset-block-end: 0.65rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem 1.1rem;
-    background: linear-gradient(180deg, transparent 0%, rgba(14, 15, 18, 0.96) 55%);
-    color: #ffffff;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-pink);
+    color: var(--text-main);
+    box-shadow: 0 6px 18px rgba(28, 22, 27, 0.1);
   }
 
   .caption-badge {
@@ -862,23 +825,25 @@
     display: grid;
     place-items: center;
     border-radius: var(--radius-sm);
-    background-color: var(--orange-primary);
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-pastel) 0%, var(--pink-soft) 100%);
+    border: 1px solid var(--pink-vivid);
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 0.95rem;
-    color: #ffffff;
+    color: var(--berry-ink);
   }
 
   .portrait-caption strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+    color: var(--text-main);
   }
 
   .portrait-caption span {
     display: block;
-    font-size: 0.76rem;
-    color: var(--orange-bright);
+    font-size: 0.75rem;
+    color: var(--rose-ink);
     font-weight: 600;
   }
 
@@ -889,15 +854,15 @@
     align-items: center;
     gap: 0.65rem;
     padding: 0.65rem 0.95rem;
-    background-color: rgba(20, 21, 25, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-inline-start: 3px solid var(--orange-vivid);
+    background-color: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border-pink);
+    border-inline-start: 4px solid var(--pink-accent);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-card-dark);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .hero-stat-card i {
-    color: var(--orange-bright);
+    color: var(--pink-display);
     font-size: 1.15rem;
   }
 
@@ -906,33 +871,33 @@
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 0.95rem;
-    color: #ffffff;
+    color: var(--text-main);
     line-height: 1.15;
   }
 
   .stat-sub {
     display: block;
     font-size: 0.74rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
   }
 
   .stat-top {
-    inset-block-start: 1.25rem;
+    inset-block-start: 1.15rem;
     inset-inline-start: -1.15rem;
   }
 
   .stat-bottom {
-    inset-block-end: 4.75rem;
+    inset-block-end: 5.15rem;
     inset-inline-end: -1.15rem;
   }
 
-  /* Marquee Ticker Band (Accessible with Pause button) */
+  /* Marquee Ticker Band (Soft Pink Blush) */
   .marquee-band {
     position: relative;
     z-index: 1;
-    background-color: #1a1c22;
-    border-block-start: 1px solid var(--border-dark);
-    border-block-end: 2px solid var(--orange-primary);
+    background-color: var(--bg-blush-strong);
+    border-block-start: 1px solid var(--border-pink);
+    border-block-end: 2px solid var(--pink-soft);
     padding-block: 0.75rem;
   }
 
@@ -941,7 +906,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-block-end: 0.5rem;
+    margin-block-end: 0.45rem;
   }
 
   .marquee-label {
@@ -949,7 +914,7 @@
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--orange-bright);
+    color: var(--rose-ink);
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -957,19 +922,19 @@
 
   .marquee-toggle-btn {
     min-block-size: 28px;
-    padding: 0.2rem 0.75rem;
+    padding: 0.2rem 0.8rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background-color: rgba(255, 255, 255, 0.06);
-    color: #ffffff;
+    border: 1px solid var(--border-pink);
+    background-color: #ffffff;
+    color: var(--berry-ink);
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .marquee-toggle-btn:hover {
-    border-color: var(--orange-vivid);
+    background-color: var(--pink-pastel);
   }
 
   .marquee-viewport {
@@ -992,7 +957,7 @@
     font-weight: 700;
     font-size: 0.88rem;
     letter-spacing: 0.08em;
-    color: var(--text-on-dark-muted);
+    color: var(--text-main);
     display: inline-flex;
     align-items: center;
     gap: 2.5rem;
@@ -1001,7 +966,7 @@
   .marquee-track span::after {
     content: '◆';
     font-size: 0.65rem;
-    color: var(--orange-vivid);
+    color: var(--pink-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -1024,7 +989,7 @@
   }
 
   /* ==========================================
-     Shared Card Surfaces
+     Shared Light Card Surfaces
      ========================================== */
   .corp-card {
     border-radius: var(--radius-md);
@@ -1044,24 +1009,14 @@
   }
 
   .light-card {
-    background-color: var(--bg-light);
-    border: 1px solid var(--border-light);
-    box-shadow: var(--shadow-card-light);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
   }
 
   .light-card:hover {
-    border-color: var(--orange-vivid);
+    border-color: var(--pink-vivid);
     box-shadow: var(--shadow-card-hover);
-  }
-
-  .dark-card {
-    background-color: var(--bg-dark-card);
-    border: 1px solid var(--border-dark);
-    box-shadow: var(--shadow-card-dark);
-  }
-
-  .dark-card:hover {
-    border-color: rgba(242, 101, 34, 0.55);
   }
 
   /* ==========================================
@@ -1078,8 +1033,9 @@
     inline-size: 50px;
     block-size: 50px;
     border-radius: var(--radius-sm);
-    background-color: color-mix(in oklab, var(--orange-vivid) 12%, transparent);
-    color: var(--orange-dark-text);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     display: grid;
     place-items: center;
     font-size: 1.35rem;
@@ -1088,12 +1044,11 @@
 
   .about-grid h3 {
     font-size: 1.24rem;
-    color: var(--text-on-light);
     margin-block-end: 0.65rem;
   }
 
   .about-grid p {
-    color: var(--text-on-light-muted);
+    color: var(--text-muted);
     font-size: 0.94rem;
   }
 
@@ -1103,10 +1058,8 @@
 
   .sub-title {
     font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem);
-    color: var(--text-on-light);
   }
 
-  /* Numbered 01-04 Industry Style Cards (Solcon hallmark) */
   .numbered-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
@@ -1114,18 +1067,20 @@
   }
 
   .numbered-card {
-    background-color: var(--bg-light);
-    border: 1px solid var(--border-light);
-    border-block-start: 4px solid var(--orange-primary);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-block-start: 4px solid var(--pink-soft);
     border-radius: var(--radius-md);
     padding: 1.65rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    box-shadow: var(--shadow-card-light);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-smooth);
   }
 
   .numbered-card:hover {
+    border-block-start-color: var(--pink-accent);
     box-shadow: var(--shadow-card-hover);
   }
 
@@ -1139,8 +1094,9 @@
     inline-size: 44px;
     block-size: 44px;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-dark);
-    color: var(--orange-bright);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     display: grid;
     place-items: center;
     font-size: 1.15rem;
@@ -1150,18 +1106,17 @@
     font-family: var(--font-display);
     font-size: 2.1rem;
     font-weight: 900;
-    color: #d6d6d0;
+    color: #efcedd;
     line-height: 1;
   }
 
   .numbered-card h4 {
     font-size: 1.15rem;
-    color: var(--text-on-light);
   }
 
   .pillar-desc {
     font-size: 0.88rem;
-    color: var(--text-on-light-muted);
+    color: var(--text-muted);
   }
 
   .tech-tags {
@@ -1179,13 +1134,13 @@
     font-weight: 600;
     padding: 0.24rem 0.58rem;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-light-soft);
-    border: 1px solid var(--border-light);
-    color: var(--text-on-light);
+    background-color: var(--bg-blush);
+    border: 1px solid var(--border-soft);
+    color: var(--text-main);
   }
 
   /* ==========================================
-     Section 3: Experience & Education (Dark Band)
+     Section 3: Experience & Education (Soft Blush)
      ========================================== */
   .timeline-grid {
     display: grid;
@@ -1198,14 +1153,14 @@
     align-items: center;
     gap: 0.7rem;
     font-size: 1.35rem;
-    color: #ffffff;
+    color: var(--text-main);
     margin-block-end: 1.5rem;
     padding-block-end: 0.75rem;
-    border-block-end: 1px solid var(--border-dark);
+    border-block-end: 2px solid var(--border-pink);
   }
 
   .column-heading i {
-    color: var(--orange-bright);
+    color: var(--pink-display);
   }
 
   .timeline-stack {
@@ -1214,8 +1169,8 @@
     gap: 1.35rem;
   }
 
-  .featured-dark-card {
-    border-inline-start: 4px solid var(--orange-vivid);
+  .featured-card {
+    border-inline-start: 4px solid var(--pink-accent);
   }
 
   .card-badge-row {
@@ -1233,31 +1188,31 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    padding: 0.22rem 0.65rem;
+    padding: 0.24rem 0.7rem;
     border-radius: var(--radius-pill);
   }
 
-  .badge-orange {
-    background-color: rgba(242, 101, 34, 0.16);
-    color: var(--orange-bright);
-    border: 1px solid rgba(242, 101, 34, 0.45);
+  .badge-pink {
+    background-color: var(--pink-tint);
+    color: var(--rose-ink);
+    border: 1px solid var(--border-pink);
   }
 
   .badge-emerald {
-    background-color: rgba(16, 185, 129, 0.14);
-    color: var(--emerald-on-dark);
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    background-color: #ecfdf5;
+    color: var(--emerald-text);
+    border: 1px solid #a7f3d0;
   }
 
   .badge-neutral {
-    background-color: rgba(255, 255, 255, 0.07);
-    color: var(--text-on-dark-muted);
-    border: 1px solid var(--border-dark);
+    background-color: var(--bg-blush);
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
   }
 
   .timeline-date {
     font-size: 0.82rem;
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -1265,14 +1220,13 @@
 
   .timeline-title {
     font-size: 1.2rem;
-    color: #ffffff;
     margin-block-end: 0.4rem;
   }
 
   .timeline-org {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--orange-bright);
+    color: var(--rose-ink);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -1281,7 +1235,7 @@
 
   .timeline-desc {
     font-size: 0.93rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
     margin-block-end: 0.9rem;
   }
 
@@ -1293,27 +1247,11 @@
     padding-inline-start: 1.1rem;
     list-style: disc;
     font-size: 0.89rem;
-    color: var(--text-on-dark-muted);
-  }
-
-  .dark-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.42rem;
-  }
-
-  .dark-tags span {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 0.22rem 0.56rem;
-    border-radius: var(--radius-sm);
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-dark);
-    color: var(--text-on-dark);
+    color: var(--text-muted);
   }
 
   /* ==========================================
-     Section 4: Live Projects (Subgrid Cards + Filter)
+     Section 4: Live Projects (Subgrid + Filter)
      ========================================== */
   .project-filters {
     display: flex;
@@ -1327,9 +1265,9 @@
     min-block-size: 40px;
     padding: 0.45rem 1.15rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-light);
-    background-color: var(--bg-light);
-    color: var(--text-on-light-muted);
+    border: 1px solid var(--border-soft);
+    background-color: var(--bg-card);
+    color: var(--text-muted);
     font-family: var(--font-display);
     font-size: 0.88rem;
     font-weight: 700;
@@ -1339,14 +1277,14 @@
   }
 
   .filter-btn:hover {
-    border-color: var(--orange-primary);
-    color: var(--text-on-light);
+    border-color: var(--pink-accent);
+    color: var(--rose-ink);
   }
 
   .filter-btn.active {
-    background-color: var(--orange-primary);
-    color: #ffffff;
-    border-color: var(--orange-primary);
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-pastel) 0%, var(--pink-soft) 100%);
+    color: var(--berry-ink);
+    border-color: var(--pink-vivid);
   }
 
   .projects-grid {
@@ -1380,8 +1318,9 @@
     inline-size: 46px;
     block-size: 46px;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-dark);
-    color: var(--orange-bright);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     display: grid;
     place-items: center;
     font-size: 1.25rem;
@@ -1399,32 +1338,31 @@
   }
 
   .status-pill.live {
-    background-color: rgba(4, 120, 87, 0.1);
-    color: var(--emerald-on-light);
-    border: 1px solid rgba(4, 120, 87, 0.28);
+    background-color: #ecfdf5;
+    color: var(--emerald-text);
+    border: 1px solid #a7f3d0;
   }
 
   .status-pill.live .dot {
     inline-size: 7px;
     block-size: 7px;
     border-radius: 50%;
-    background-color: var(--emerald-on-light);
+    background-color: var(--emerald-text);
   }
 
   .status-pill.ai {
-    background-color: color-mix(in oklab, var(--orange-vivid) 12%, transparent);
-    color: var(--orange-dark-text);
-    border: 1px solid color-mix(in oklab, var(--orange-vivid) 35%, transparent);
+    background-color: var(--pink-tint);
+    color: var(--rose-ink);
+    border: 1px solid var(--border-pink);
   }
 
   .project-title {
     font-size: 1.32rem;
-    color: var(--text-on-light);
   }
 
   .project-desc {
     font-size: 0.93rem;
-    color: var(--text-on-light-muted);
+    color: var(--text-muted);
   }
 
   .project-links {
@@ -1436,7 +1374,7 @@
   }
 
   /* ==========================================
-     Section 5: Certifications (Stone Band)
+     Section 5: Certifications (Warm Rose-Stone)
      ========================================== */
   .certs-grid {
     display: grid;
@@ -1453,8 +1391,9 @@
     inline-size: 48px;
     block-size: 48px;
     border-radius: var(--radius-sm);
-    background-color: color-mix(in oklab, var(--orange-vivid) 12%, transparent);
-    color: var(--orange-dark-text);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     display: grid;
     place-items: center;
     font-size: 1.35rem;
@@ -1467,25 +1406,24 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--orange-dark-text);
+    color: var(--rose-ink);
     margin-block-end: 0.35rem;
   }
 
   .cert-title {
     font-size: 1.15rem;
-    color: var(--text-on-light);
     margin-block-end: 0.6rem;
   }
 
   .cert-desc {
     font-size: 0.9rem;
-    color: var(--text-on-light-muted);
+    color: var(--text-muted);
     margin-block-end: 1.35rem;
     flex-grow: 1;
   }
 
   .cert-footer {
-    border-block-start: 1px solid var(--border-light);
+    border-block-start: 1px solid var(--border-soft);
     padding-block-start: 0.9rem;
     display: flex;
     flex-wrap: wrap;
@@ -1497,7 +1435,7 @@
   .cert-status {
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--emerald-on-light);
+    color: var(--emerald-text);
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -1507,7 +1445,7 @@
     font-family: var(--font-display);
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--orange-dark-text);
+    color: var(--rose-ink);
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -1524,7 +1462,7 @@
   }
 
   /* ==========================================
-     Section 6: Stats & Proven Performance (Dark Band)
+     Section 6: Stats & Performance (Soft Blush)
      ========================================== */
   .metrics-grid {
     display: grid;
@@ -1536,14 +1474,14 @@
   .metric-card {
     padding: 1.65rem;
     border-radius: var(--radius-md);
-    border-block-start: 3px solid var(--orange-vivid);
+    border-block-start: 4px solid var(--pink-soft);
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
   }
 
   .metric-icon {
-    color: var(--orange-bright);
+    color: var(--pink-display);
     font-size: 1.45rem;
     margin-block-end: 0.35rem;
   }
@@ -1552,13 +1490,13 @@
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
     font-weight: 900;
-    color: #ffffff;
+    color: var(--text-main);
     overflow-wrap: anywhere;
   }
 
   .metric-label {
     font-size: 0.84rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
   }
 
   .analytics-panel {
@@ -1575,12 +1513,11 @@
     justify-content: center;
     gap: 0.65rem;
     font-size: 1.25rem;
-    color: #ffffff;
     text-align: center;
   }
 
   .analytics-heading i {
-    color: var(--orange-bright);
+    color: var(--pink-display);
   }
 
   .stats-cards-row {
@@ -1594,6 +1531,7 @@
     block-size: auto;
     max-block-size: 180px;
     border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
   }
 
   .leetcode-card-row {
@@ -1603,6 +1541,7 @@
 
   .leetcode-card-row img {
     border-radius: var(--radius-sm);
+    border: 1px solid var(--border-soft);
   }
 
   .stats-actions {
@@ -1613,7 +1552,7 @@
   }
 
   /* ==========================================
-     Section 7: Contact & Direct Dispatch (Light Band)
+     Section 7: Contact & Direct Dispatch
      ========================================== */
   .contact-grid {
     display: grid;
@@ -1630,14 +1569,13 @@
   .contact-info h3,
   .contact-form-card h3 {
     font-size: 1.45rem;
-    color: var(--text-on-light);
     margin-block-end: 0.5rem;
   }
 
   .contact-intro,
   .form-desc {
     font-size: 0.93rem;
-    color: var(--text-on-light-muted);
+    color: var(--text-muted);
     margin-block-end: 1.5rem;
   }
 
@@ -1659,8 +1597,9 @@
     block-size: 42px;
     flex-shrink: 0;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-dark);
-    color: var(--orange-bright);
+    background-color: var(--pink-tint);
+    border: 1px solid var(--border-pink);
+    color: var(--rose-ink);
     display: grid;
     place-items: center;
     font-size: 1.05rem;
@@ -1678,18 +1617,18 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-on-light-dim);
+    color: var(--text-dim);
   }
 
   .detail-text .value {
     font-size: 0.94rem;
     font-weight: 600;
-    color: var(--text-on-light);
+    color: var(--text-main);
     overflow-wrap: anywhere;
   }
 
   .detail-text .link-accent {
-    color: var(--orange-dark-text);
+    color: var(--rose-ink);
   }
 
   .copy-btn {
@@ -1698,11 +1637,11 @@
     min-block-size: 30px;
     padding: 0.2rem 0.65rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
-    background-color: var(--bg-light-soft);
-    color: var(--text-on-light);
+    border: 1px solid var(--border-pink);
+    background-color: var(--bg-blush);
+    color: var(--berry-ink);
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -1710,13 +1649,13 @@
   }
 
   .copy-btn:hover {
-    border-color: var(--orange-primary);
+    background-color: var(--pink-pastel);
   }
 
   .contact-social-bar {
     margin-block-start: auto;
     padding-block-start: 1.25rem;
-    border-block-start: 1px solid var(--border-light);
+    border-block-start: 1px solid var(--border-soft);
   }
 
   .social-bar-title {
@@ -1726,7 +1665,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-on-light-dim);
+    color: var(--text-dim);
     margin-block-end: 0.75rem;
   }
 
@@ -1741,19 +1680,19 @@
     gap: 0.85rem;
     padding: 0.65rem 0.95rem;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-light-soft);
-    border: 1px solid var(--border-light);
+    background-color: var(--bg-blush);
+    border: 1px solid var(--border-soft);
     transition: border-color var(--transition-fast), background-color var(--transition-fast);
   }
 
   .social-card:hover {
-    border-color: var(--orange-primary);
-    background-color: #ffffff;
+    border-color: var(--pink-accent);
+    background-color: var(--pink-tint);
   }
 
   .social-card > i:first-child {
     font-size: 1.15rem;
-    color: var(--orange-dark-text);
+    color: var(--rose-ink);
     inline-size: 22px;
     text-align: center;
   }
@@ -1763,7 +1702,7 @@
     font-family: var(--font-display);
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--text-on-light);
+    color: var(--text-main);
     line-height: 1.2;
   }
 
@@ -1771,13 +1710,13 @@
     display: block;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--text-on-light-dim);
+    color: var(--text-dim);
   }
 
   .card-arrow {
     margin-inline-start: auto;
     font-size: 0.82rem;
-    color: var(--text-on-light-dim);
+    color: var(--text-dim);
   }
 
   /* Contact Form */
@@ -1797,7 +1736,7 @@
     font-family: var(--font-display);
     font-size: 0.88rem;
     font-weight: 700;
-    color: var(--text-on-light);
+    color: var(--text-main);
   }
 
   .input-wrapper {
@@ -1809,7 +1748,7 @@
   .input-wrapper i {
     position: absolute;
     inset-inline-start: 0.95rem;
-    color: var(--text-on-light-dim);
+    color: var(--text-dim);
     pointer-events: none;
   }
 
@@ -1823,22 +1762,22 @@
     padding-block: 0.78rem;
     padding-inline: 2.65rem 1rem;
     border-radius: var(--radius-sm);
-    border: 1.5px solid #c9cac4;
-    background-color: var(--bg-light-soft);
-    color: var(--text-on-light);
+    border: 1.5px solid #dec8d3;
+    background-color: var(--bg-blush);
+    color: var(--text-main);
     font-size: 0.94rem;
     transition: border-color var(--transition-fast), background-color var(--transition-fast);
   }
 
   .input-wrapper input::placeholder,
   .input-wrapper textarea::placeholder {
-    color: #6b7280;
+    color: #7c6b75;
   }
 
   .input-wrapper input:focus,
   .input-wrapper textarea:focus {
     outline: none;
-    border-color: var(--orange-primary);
+    border-color: var(--pink-accent);
     background-color: #ffffff;
   }
 
@@ -1906,8 +1845,8 @@
   .spinner {
     inline-size: 18px;
     block-size: 18px;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    border-block-start-color: #ffffff;
+    border: 2px solid rgba(61, 15, 38, 0.25);
+    border-block-start-color: var(--berry-ink);
     border-radius: 50%;
   }
 
@@ -1928,11 +1867,11 @@
   }
 
   /* ==========================================
-     Corporate Footer (Solcon-inspired)
+     Light Blush Footer
      ========================================== */
   .site-footer {
-    background-color: var(--bg-dark-deep);
-    border-block-start: 3px solid var(--orange-primary);
+    background: linear-gradient(180deg var(--in-oklab), var(--bg-blush) 0%, var(--bg-blush-strong) 100%);
+    border-block-start: 3px solid var(--pink-soft);
     padding-block: 3.5rem 4.25rem;
   }
 
@@ -1943,9 +1882,9 @@
   }
 
   .footer-cta-banner {
-    background-color: var(--bg-dark-elevated);
-    border: 1px solid var(--border-dark);
-    border-inline-start: 4px solid var(--orange-vivid);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-pink);
+    border-inline-start: 4px solid var(--pink-accent);
     border-radius: var(--radius-md);
     padding: 2rem;
     display: flex;
@@ -1953,6 +1892,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
+    box-shadow: var(--shadow-card);
   }
 
   .footer-badge {
@@ -1963,19 +1903,18 @@
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--orange-bright);
+    color: var(--rose-ink);
     margin-block-end: 0.45rem;
   }
 
   .footer-cta-content h3 {
     font-size: 1.45rem;
-    color: #ffffff;
     margin-block-end: 0.3rem;
   }
 
   .footer-cta-content p {
     font-size: 0.93rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
   }
 
   .footer-cta-action {
@@ -2002,19 +1941,19 @@
     font-family: var(--font-display);
     font-size: 1.05rem;
     letter-spacing: 0.04em;
-    color: #ffffff;
+    color: var(--text-main);
   }
 
   .footer-role {
     display: block;
     font-size: 0.76rem;
-    color: var(--orange-bright);
-    font-weight: 600;
+    color: var(--rose-ink);
+    font-weight: 700;
   }
 
   .footer-bio {
     font-size: 0.88rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
     margin-block-end: 1.15rem;
   }
 
@@ -2024,22 +1963,22 @@
     gap: 0.5rem;
     padding: 0.38rem 0.85rem;
     border-radius: var(--radius-pill);
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-dark);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-pink);
     font-size: 0.8rem;
-    color: var(--text-on-dark);
+    color: var(--text-main);
   }
 
   .footer-live-status i {
-    color: var(--orange-bright);
+    color: var(--pink-display);
   }
 
   .footer-col-title {
     font-size: 1rem;
-    color: #ffffff;
+    color: var(--text-main);
     margin-block-end: 1rem;
     padding-block-end: 0.45rem;
-    border-block-end: 2px solid var(--orange-primary);
+    border-block-end: 2px solid var(--pink-soft);
     inline-size: fit-content;
   }
 
@@ -2051,12 +1990,12 @@
 
   .footer-links a {
     font-size: 0.88rem;
-    color: var(--text-on-dark-muted);
+    color: var(--text-muted);
     transition: color var(--transition-fast);
   }
 
   .footer-links a:hover {
-    color: var(--orange-bright);
+    color: var(--rose-ink);
   }
 
   .footer-contact-blocks {
@@ -2071,18 +2010,19 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
     margin-block-end: 0.25rem;
   }
 
   .footer-contact-group a {
     font-size: 0.88rem;
-    color: #ffffff;
+    font-weight: 600;
+    color: var(--text-main);
     overflow-wrap: anywhere;
   }
 
   .footer-contact-group a:hover {
-    color: var(--orange-bright);
+    color: var(--rose-ink);
   }
 
   .footer-social-row {
@@ -2095,29 +2035,29 @@
     inline-size: 38px;
     block-size: 38px;
     border-radius: var(--radius-sm);
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-dark);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-pink);
     display: grid;
     place-items: center;
-    color: #ffffff;
+    color: var(--rose-ink);
   }
 
   .footer-social-row a:hover {
-    border-color: var(--orange-vivid);
-    color: var(--orange-bright);
+    background-color: var(--pink-tint);
+    border-color: var(--pink-accent);
   }
 
   .footer-bottom-bar {
     padding-block-start: 1.5rem;
     padding-inline-end: 4rem;
-    border-block-start: 1px solid var(--border-dark);
+    border-block-start: 1px solid var(--border-pink);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     font-size: 0.84rem;
-    color: var(--text-on-dark-dim);
+    color: var(--text-dim);
   }
 
   .footer-tech-badges {
@@ -2131,9 +2071,9 @@
     font-size: 0.72rem;
     padding: 0.2rem 0.55rem;
     border-radius: var(--radius-sm);
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-dark);
-    color: var(--text-on-dark-muted);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    color: var(--text-muted);
   }
 
   /* Back to Top Floating Action */
@@ -2144,15 +2084,15 @@
     inline-size: 46px;
     block-size: 46px;
     border-radius: 50%;
-    background-color: var(--orange-primary);
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-pastel) 0%, var(--pink-soft) 100%);
+    border: 1.5px solid var(--pink-vivid);
+    color: var(--berry-ink);
     display: grid;
     place-items: center;
     font-size: 1rem;
     z-index: 900;
     cursor: pointer;
-    box-shadow: var(--shadow-orange);
+    box-shadow: var(--shadow-pink);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-fast), visibility var(--transition-fast),
@@ -2165,7 +2105,7 @@
   }
 
   .back-to-top:hover {
-    background-color: var(--orange-primary-hover);
+    background: linear-gradient(135deg var(--in-oklab), var(--pink-soft) 0%, var(--pink-vivid) 100%);
   }
 
   /* ==========================================
@@ -2250,8 +2190,9 @@
     z-index: 2000;
     padding: 0.65rem 1.1rem;
     border-radius: var(--radius-sm);
-    background-color: var(--orange-primary);
-    color: #ffffff;
+    background-color: var(--pink-pastel);
+    border: 1.5px solid var(--pink-accent);
+    color: var(--berry-ink);
     font-family: var(--font-display);
     font-weight: 700;
   }
