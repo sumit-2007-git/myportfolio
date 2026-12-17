@@ -11,8 +11,8 @@ A fast, dynamic, single-page portfolio website for **Sumit Kumar** (B.Tech Compu
 
 ## ✨ Features
 
-- **Corporate Architectural Navigation**: Measurement-driven responsive header (`Site-Wide Inline` on desktop, `Native Popover` on mobile) with scroll-spy section highlighting.
-- **Full Scrolling Multi-Section Layout**: Airy light porcelain & soft blush-pink sections (`Outfit` + `Poppins` typography & high-contrast pastel rose accents).
+- **Dynamic Tabbed Navigation**: Clicking any nav item (`Home`, `About`, `Experience`, `Projects`, `Certificates`, `Stats`, `Contact`) opens only that section cleanly, with URL hash routing (`#experience`, etc.) and a measurement-driven inline/popover header.
+- **Light Blush-Pink Theme**: Airy porcelain white & soft blush-pink surfaces (`Outfit` + `Poppins` typography & high-contrast pastel rose accents).
 - **Dedicated Stats & Live Analytics**: Live GitHub statistics, language analytics, contribution streak, and LeetCode performance cards.
 - **Zero-Database Direct Dispatch**: Contact form sends messages directly to `sumitkeshri.1237373@gmail.com` with zero database or backend servers.
 - **Form Reset & Multiple Messages**: Built-in Reset button and "Send Another Message" feature.

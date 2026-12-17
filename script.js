@@ -1,6 +1,6 @@
 // ==========================================================
-// Sumit Kumar - Corporate Portfolio Client Script
-// Measurement-driven Popover Nav • Scroll-Spy • Marquee Control
+// Sumit Kumar - Tabbed Corporate Portfolio Client Script
+// Dynamic Tab Router • Popover Nav • Typewriter • Marquee
 // Project Filters • Zero-DB FormSubmit • Live IST Clock
 // ==========================================================
 
@@ -19,6 +19,8 @@ function escapeHtml(str) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ----------------------------------------------------------
   // 1. Measurement-Driven Responsive Navigation (Narrow Popover <-> Wide Inline)
   // ----------------------------------------------------------
@@ -77,18 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     siteMenu.addEventListener('toggle', (event) => {
       menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
     });
-
-    siteMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (!siteHeader.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
-          try {
-            siteMenu.hidePopover();
-          } catch {
-            // Ignore if closed
-          }
-        }
-      });
-    });
   }
 
   if (headerInner && siteMenu && typeof ResizeObserver !== 'undefined') {
@@ -102,52 +92,76 @@ document.addEventListener('DOMContentLoaded', () => {
     syncNavigationLayout();
   }
 
-  // Backward-compatible hash support (#tab-experience -> #experience)
-  if (window.location.hash.startsWith('#tab-')) {
-    const cleanId = window.location.hash.replace('#tab-', '#');
-    const target = document.querySelector(cleanId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-      history.replaceState(null, '', cleanId);
-    }
-  }
-
   // ----------------------------------------------------------
-  // 2. Scroll-Spy for Current Section (aria-current="page")
+  // 2. Dynamic Tab / Page Switcher
   // ----------------------------------------------------------
-  const navLinks = Array.from(document.querySelectorAll('.site-menu .nav-link'));
-  const observedSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  const allPanels = document.querySelectorAll('.tab-panel');
+  const navLinks = document.querySelectorAll('.site-menu .nav-link');
+  const allTabTriggers = document.querySelectorAll('[data-tab]');
 
-  function setCurrentNav(sectionId) {
+  function switchTab(targetTabId, pushHistory = true) {
+    if (!targetTabId) return;
+    const targetPanel = document.getElementById(`tab-${targetTabId}`);
+    if (!targetPanel) return;
+
+    allPanels.forEach((panel) => {
+      panel.classList.remove('active');
+    });
+    targetPanel.classList.add('active');
+
     navLinks.forEach((link) => {
-      if (link.getAttribute('href') === `#${sectionId}`) {
+      const isMatch = link.getAttribute('data-tab') === targetTabId;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
         link.setAttribute('aria-current', 'page');
       } else {
         link.removeAttribute('aria-current');
       }
     });
-  }
 
-  if (observedSections.length > 0 && typeof IntersectionObserver !== 'undefined') {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setCurrentNav(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6]
+    if (siteHeader && siteMenu && !siteHeader.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
+      try {
+        siteMenu.hidePopover();
+      } catch {
+        // Ignore if already closed
       }
-    );
+    }
 
-    observedSections.forEach((sec) => sectionObserver.observe(sec));
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+
+    if (pushHistory && window.location.hash !== `#${targetTabId}`) {
+      if (history.pushState) {
+        history.pushState(null, '', `#${targetTabId}`);
+      } else {
+        location.hash = `#${targetTabId}`;
+      }
+    }
   }
+
+  allTabTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      const tabName = trigger.getAttribute('data-tab');
+      if (tabName) {
+        e.preventDefault();
+        switchTab(tabName, true);
+      }
+    });
+  });
+
+  const initialHash = window.location.hash.replace(/^#(tab-)?/, '');
+  if (initialHash && document.getElementById(`tab-${initialHash}`)) {
+    switchTab(initialHash, false);
+  }
+
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash.replace(/^#(tab-)?/, '') || 'home';
+    if (document.getElementById(`tab-${hash}`)) {
+      switchTab(hash, false);
+    }
+  });
 
   // ----------------------------------------------------------
   // 3. Accessible Marquee Pause / Play Control
@@ -163,10 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----------------------------------------------------------
-  // 4. Role Typewriter Animation (respects prefers-reduced-motion)
+  // 4. Role Typewriter Animation (B.Tech CE & Full-Stack Developer cycling)
   // ----------------------------------------------------------
   const typewriterElement = document.getElementById('typewriter');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const roles = [
     'Software Engineer & Data Science',
     'B.Tech Computer Engineering (CE)',
@@ -176,37 +189,45 @@ document.addEventListener('DOMContentLoaded', () => {
     'LeetCode Problem Solver'
   ];
 
-  if (typewriterElement && !prefersReducedMotion) {
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let isDeleting = true;
-    let typingSpeed = 1600;
+  if (typewriterElement) {
+    if (prefersReducedMotion) {
+      let idx = 0;
+      window.setInterval(() => {
+        idx = (idx + 1) % roles.length;
+        typewriterElement.textContent = roles[idx];
+      }, 3500);
+    } else {
+      let roleIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingSpeed = 90;
 
-    function typeEffect() {
-      const currentRole = roles[roleIndex];
-      if (isDeleting) {
-        charIndex = Math.max(0, charIndex - 1);
-        typewriterElement.textContent = currentRole.substring(0, charIndex);
-        typingSpeed = 40;
-      } else {
-        charIndex = Math.min(currentRole.length, charIndex + 1);
-        typewriterElement.textContent = currentRole.substring(0, charIndex);
-        typingSpeed = 80;
+      function typeEffect() {
+        const currentRole = roles[roleIndex];
+        if (isDeleting) {
+          charIndex = Math.max(0, charIndex - 1);
+          typewriterElement.textContent = currentRole.substring(0, charIndex);
+          typingSpeed = 45;
+        } else {
+          charIndex = Math.min(currentRole.length, charIndex + 1);
+          typewriterElement.textContent = currentRole.substring(0, charIndex);
+          typingSpeed = 85;
+        }
+
+        if (!isDeleting && charIndex === currentRole.length) {
+          isDeleting = true;
+          typingSpeed = 1600;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          typingSpeed = 350;
+        }
+
+        window.setTimeout(typeEffect, typingSpeed);
       }
 
-      if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true;
-        typingSpeed = 1800;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typingSpeed = 350;
-      }
-
-      window.setTimeout(typeEffect, typingSpeed);
+      typeEffect();
     }
-
-    window.setTimeout(typeEffect, typingSpeed);
   }
 
   // ----------------------------------------------------------

@@ -35,7 +35,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner" id="header-inner">
       <!-- Brand Wordmark -->
-      <a href="#home" class="brand-logo" aria-label="Sumit Kumar Home">
+      <a href="#home" class="brand-logo" data-tab="home" aria-label="Sumit Kumar Home">
         <span class="brand-emblem" aria-hidden="true">
           <svg viewBox="0 0 44 26" width="38" height="22" fill="none">
             <path d="M3 19L15 7L24 15L34 5L41 12" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter" />
@@ -64,17 +64,17 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#home" class="nav-link" aria-current="page">Home</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#projects" class="nav-link">Projects <span class="nav-count">7</span></a></li>
-          <li><a href="#certifications" class="nav-link">Certificates</a></li>
-          <li><a href="#stats" class="nav-link">Stats</a></li>
-          <li class="menu-cta-item"><a href="#contact" class="btn btn-primary btn-sm">Get In Touch</a></li>
+          <li><a href="#home" class="nav-link active" data-tab="home" aria-current="page">Home</a></li>
+          <li><a href="#about" class="nav-link" data-tab="about">About</a></li>
+          <li><a href="#experience" class="nav-link" data-tab="experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-tab="projects">Projects <span class="nav-count">7</span></a></li>
+          <li><a href="#certifications" class="nav-link" data-tab="certifications">Certificates</a></li>
+          <li><a href="#stats" class="nav-link" data-tab="stats">Stats</a></li>
+          <li class="menu-cta-item"><a href="#contact" class="btn btn-primary btn-sm" data-tab="contact">Get In Touch</a></li>
         </ul>
       </nav>
 
-      <!-- Header Right Corporate Contact + Pill CTA -->
+      <!-- Header Right Quick Contact + Pill CTA -->
       <div class="header-actions">
         <a href="mailto:sumitkeshri.1237373@gmail.com" class="header-contact-quick">
           <span class="quick-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
@@ -83,16 +83,16 @@
             <span class="quick-value">sumitkeshri.1237373@gmail.com</span>
           </span>
         </a>
-        <a href="#contact" class="btn btn-primary header-cta-btn">Get In Touch</a>
+        <a href="#contact" class="btn btn-primary header-cta-btn" data-tab="contact">Get In Touch</a>
       </div>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <!-- ==========================================
-         SECTION 1: HERO (Airy Light Blush Banner)
+         TAB 1: HOME (Airy Light Blush Banner)
          ========================================== -->
-    <section class="hero-section blush-band" id="home" aria-labelledby="hero-heading">
+    <section class="hero-section blush-band tab-panel active" id="tab-home" aria-labelledby="hero-heading">
       <div class="hero-texture" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
@@ -110,7 +110,7 @@
 
           <p class="hero-role-line">
             <span class="role-prefix">Role Focus:</span>
-            <span class="typewriter-text" id="typewriter">Full-Stack Web &amp; Data Science</span>
+            <span class="typewriter-text" id="typewriter">Software Engineer &amp; Data Science</span>
           </p>
 
           <p class="hero-description">
@@ -124,11 +124,11 @@
           </ul>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-primary" data-tab="projects">
               <span>Explore Live Projects</span>
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
-            <a href="#experience" class="btn btn-outline-dark">
+            <a href="#experience" class="btn btn-outline-dark" data-tab="experience">
               <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
               <span>Experience &amp; Education</span>
             </a>
@@ -171,14 +171,6 @@
                 <span class="stat-sub">Virtual Internship</span>
               </div>
             </div>
-
-            <div class="hero-stat-card stat-bottom">
-              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-              <div>
-                <span class="stat-num">7+ Live</span>
-                <span class="stat-sub">Production Apps</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -217,9 +209,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 2: ABOUT & CAPABILITIES (Light Corporate Band)
+         TAB 2: ABOUT & CAPABILITIES
          ========================================== -->
-    <section class="section-band light-band" id="about" aria-labelledby="about-heading">
+    <section class="section-band light-band tab-panel" id="tab-about" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">About &amp; Engineering Philosophy</span>
@@ -338,9 +330,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 3: EXPERIENCE & EDUCATION (Soft Blush Band)
+         TAB 3: EXPERIENCE & EDUCATION
          ========================================== -->
-    <section class="section-band blush-band" id="experience" aria-labelledby="experience-heading">
+    <section class="section-band blush-band tab-panel" id="tab-experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Career &amp; Academics</span>
@@ -483,9 +475,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 4: LIVE PROJECTS (Light Crisp Band)
+         TAB 4: LIVE PROJECTS
          ========================================== -->
-    <section class="section-band light-band" id="projects" aria-labelledby="projects-heading">
+    <section class="section-band light-band tab-panel" id="tab-projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Portfolio Showcase</span>
@@ -695,9 +687,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 5: CERTIFICATIONS (Warm Stone Band)
+         TAB 5: CERTIFICATIONS
          ========================================== -->
-    <section class="section-band stone-band" id="certifications" aria-labelledby="certs-heading">
+    <section class="section-band stone-band tab-panel" id="tab-certifications" aria-labelledby="certs-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">LinkedIn Credentials</span>
@@ -783,9 +775,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 6: STATS & PERFORMANCE (Soft Blush Band)
+         TAB 6: STATS & PERFORMANCE
          ========================================== -->
-    <section class="section-band blush-band" id="stats" aria-labelledby="stats-heading">
+    <section class="section-band blush-band tab-panel" id="tab-stats" aria-labelledby="stats-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Performance &amp; Activity</span>
@@ -856,9 +848,9 @@
     </section>
 
     <!-- ==========================================
-         SECTION 7: CONTACT (Light Corporate Band)
+         TAB 7: CONTACT
          ========================================== -->
-    <section class="section-band light-band" id="contact" aria-labelledby="contact-heading">
+    <section class="section-band light-band tab-panel" id="tab-contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Let's Connect</span>
@@ -1021,7 +1013,7 @@
           <p>Let's build reliable, high-impact software together. Actively open to roles &amp; internships.</p>
         </div>
         <div class="footer-cta-action">
-          <a href="#contact" class="btn btn-primary">
+          <a href="#contact" class="btn btn-primary" data-tab="contact">
             <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
             <span>Get In Touch</span>
           </a>
@@ -1059,13 +1051,13 @@
         <div class="footer-col">
           <h4 class="footer-col-title">Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About &amp; Stack</a></li>
-            <li><a href="#experience">Experience &amp; Education</a></li>
-            <li><a href="#projects">Live Projects (7)</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#stats">Stats &amp; Analytics</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" data-tab="home">Home</a></li>
+            <li><a href="#about" data-tab="about">About &amp; Stack</a></li>
+            <li><a href="#experience" data-tab="experience">Experience &amp; Education</a></li>
+            <li><a href="#projects" data-tab="projects">Live Projects (7)</a></li>
+            <li><a href="#certifications" data-tab="certifications">Certifications</a></li>
+            <li><a href="#stats" data-tab="stats">Stats &amp; Analytics</a></li>
+            <li><a href="#contact" data-tab="contact">Contact</a></li>
           </ul>
         </div>
 

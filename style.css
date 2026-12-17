@@ -535,8 +535,37 @@
   }
 
   /* ==========================================
-     Alternating Light & Soft Blush Sections
+     Dynamic Tab Panels & Light Sections
      ========================================== */
+  main {
+    min-block-size: calc(100dvh - 18rem);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tab-panel.active {
+      animation: tab-reveal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes tab-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
   .light-band {
     background-color: var(--bg-page);
     color: var(--text-main);
@@ -783,7 +812,7 @@
 
   .portrait-showcase {
     position: relative;
-    inline-size: min(350px, 100%);
+    inline-size: min(255px, 100%);
   }
 
   .portrait-frame {
@@ -791,25 +820,26 @@
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 3px solid #ffffff;
-    box-shadow: 0 22px 46px rgba(157, 23, 77, 0.14), 0 0 0 1px var(--border-pink);
+    box-shadow: 0 18px 38px rgba(157, 23, 77, 0.14), 0 0 0 1px var(--border-pink);
     background-color: var(--bg-card);
   }
 
   .portrait-frame img {
     inline-size: 100%;
-    aspect-ratio: 5 / 6;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top center;
   }
 
   .portrait-caption {
     position: absolute;
-    inset-inline: 0.65rem;
-    inset-block-end: 0.65rem;
+    inset-inline: 0.55rem;
+    inset-block-end: 0.55rem;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0.9rem;
+    gap: 0.6rem;
+    padding: 0.58rem 0.72rem;
     border-radius: var(--radius-md);
     background-color: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(10px);
@@ -819,8 +849,8 @@
   }
 
   .caption-badge {
-    inline-size: 38px;
-    block-size: 38px;
+    inline-size: 32px;
+    block-size: 32px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
@@ -829,20 +859,20 @@
     border: 1px solid var(--pink-vivid);
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     color: var(--berry-ink);
   }
 
   .portrait-caption strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.96rem;
+    font-size: 0.88rem;
     color: var(--text-main);
   }
 
   .portrait-caption span {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--rose-ink);
     font-weight: 600;
   }
@@ -852,8 +882,8 @@
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.65rem 0.95rem;
+    gap: 0.55rem;
+    padding: 0.48rem 0.8rem;
     background-color: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--border-pink);
     border-inline-start: 4px solid var(--pink-accent);
@@ -863,32 +893,27 @@
 
   .hero-stat-card i {
     color: var(--pink-display);
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 
   .stat-num {
     display: block;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     color: var(--text-main);
     line-height: 1.15;
   }
 
   .stat-sub {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
   }
 
   .stat-top {
-    inset-block-start: 1.15rem;
-    inset-inline-start: -1.15rem;
-  }
-
-  .stat-bottom {
-    inset-block-end: 5.15rem;
-    inset-inline-end: -1.15rem;
+    inset-block-start: -0.85rem;
+    inset-inline-start: 0.75rem;
   }
 
   /* Marquee Ticker Band (Soft Pink Blush) */
@@ -2123,10 +2148,6 @@
 
     .stat-top {
       inset-inline-start: 0.5rem;
-    }
-
-    .stat-bottom {
-      inset-inline-end: 0.5rem;
     }
 
     .timeline-grid,
