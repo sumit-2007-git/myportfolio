@@ -11,12 +11,13 @@ A fast, dynamic, single-page portfolio website for **Sumit Kumar** (B.Tech Compu
 
 ## ✨ Features
 
-- **Floating Pill Dock Navigation**: Sleek glassmorphic floating pill bar with 7 dynamic tabs (Home, About, Experience, Projects, Certificates, Stats, Contact).
-- **Dedicated Stats Tab**: Live GitHub statistics, language analytics, contribution streak, and LeetCode performance cards.
+- **Corporate Architectural Navigation**: Measurement-driven responsive header (`Site-Wide Inline` on desktop, `Native Popover` on mobile) with scroll-spy section highlighting.
+- **Full Scrolling Multi-Section Layout**: Alternating dark-charcoal and crisp light/stone bands inspired by Solcon corporate styling (`Outfit` + `Poppins` typography & high-contrast orange accents).
+- **Dedicated Stats & Live Analytics**: Live GitHub statistics, language analytics, contribution streak, and LeetCode performance cards.
 - **Zero-Database Direct Dispatch**: Contact form sends messages directly to `sumitkeshri.1237373@gmail.com` with zero database or backend servers.
-- **Form Reset & Multiple Messages**: Built-in Reset Form button and "Send Another Message" feature.
+- **Form Reset & Multiple Messages**: Built-in Reset button and "Send Another Message" feature.
 - **Interactive Footer**: Live IST clock in Rajkot, quick 1-click email copy, fast jump links, and project showcases.
-- **100% Responsive & Fast**: Optimized pure HTML5, CSS3, and Vanilla JavaScript with 0 heavy frameworks.
+- **100% Responsive & Accessible**: Pure HTML5, modern CSS3 (`@layer`, `subgrid`, `popover`, `prefers-reduced-motion`), and Vanilla JS.
 
 ---
 

@@ -1,126 +1,172 @@
 // ==========================================================
-// Sumit Kumar - Modern Dynamic Portfolio Client Script
-// Dynamic Tab Switching • Zero-DB Form Dispatch • Project Filter
+// Sumit Kumar - Corporate Portfolio Client Script
+// Measurement-driven Popover Nav • Scroll-Spy • Marquee Control
+// Project Filters • Zero-DB FormSubmit • Live IST Clock
 // ==========================================================
 
+// Conditionally load Popover polyfill only when native Popover API is absent
+if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+  import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Dynamic Tab / Panel Switcher
-  const allTabTriggers = document.querySelectorAll('[data-tab]');
-  const allPanels = document.querySelectorAll('.tab-panel');
-  const navTabs = document.querySelectorAll('.nav-tab');
-  const pillBtns = document.querySelectorAll('.pill-btn');
-  const navPills = document.querySelectorAll('.nav-pill');
-  const mobileToggle = document.getElementById('mobile-toggle');
-  const navMenu = document.getElementById('nav-menu');
+  // ----------------------------------------------------------
+  // 1. Measurement-Driven Responsive Navigation (Narrow Popover <-> Wide Inline)
+  // ----------------------------------------------------------
+  const siteHeader = document.getElementById('site-header');
+  const headerInner = document.getElementById('header-inner');
+  const siteMenu = document.getElementById('site-menu');
+  const menuButton = document.getElementById('menu-button');
 
-  function switchTab(targetTabId) {
-    if (!targetTabId) return;
+  let lastCollapsedHeaderWidth = 0;
 
-    // Check if target panel exists
-    const targetPanel = document.getElementById(`tab-${targetTabId}`);
-    if (!targetPanel) return;
+  function syncNavigationLayout() {
+    if (!siteHeader || !headerInner || !siteMenu || !menuButton) return;
 
-    // Deactivate all panels
-    allPanels.forEach((panel) => {
-      panel.classList.remove('active');
-    });
+    const wasWide = siteHeader.classList.contains('is-wide');
+    const currentWidth = headerInner.clientWidth;
 
-    // Activate target panel with animation
-    targetPanel.classList.add('active');
-
-    // Update nav pills (floating pill dock)
-    navPills.forEach((btn) => {
-      if (btn.getAttribute('data-tab') === targetTabId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Update nav buttons
-    navTabs.forEach((btn) => {
-      if (btn.getAttribute('data-tab') === targetTabId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Update pill dock buttons
-    pillBtns.forEach((btn) => {
-      if (btn.getAttribute('data-tab') === targetTabId) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Close mobile menu if open
-    if (navMenu && navMenu.classList.contains('open')) {
-      navMenu.classList.remove('open');
-      const icon = mobileToggle.querySelector('i');
-      if (icon) {
-        icon.classList.remove('fa-xmark');
-        icon.classList.add('fa-bars');
-      }
+    if (!wasWide && lastCollapsedHeaderWidth > 0 && currentWidth <= lastCollapsedHeaderWidth) {
+      return;
     }
 
-    // Smooth scroll to top of page
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    let wasOpen = false;
+    try {
+      wasOpen = siteMenu.matches(':popover-open');
+    } catch {
+      wasOpen = siteMenu.classList.contains(':popover-open');
+    }
 
-    // Update URL hash without jumping
-    if (history.pushState) {
-      history.pushState(null, null, `#${targetTabId}`);
+    siteHeader.classList.add('is-measuring');
+    siteHeader.classList.add('is-wide');
+    siteMenu.removeAttribute('popover');
+
+    const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth;
+
+    if (fitsInline) {
+      lastCollapsedHeaderWidth = 0;
+      menuButton.setAttribute('aria-expanded', 'false');
     } else {
-      location.hash = `#${targetTabId}`;
-    }
-  }
-
-  // Attach click listeners to all tab buttons and links
-  allTabTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      const tabName = trigger.getAttribute('data-tab');
-      if (tabName) {
-        e.preventDefault();
-        switchTab(tabName);
+      siteHeader.classList.remove('is-wide');
+      siteMenu.setAttribute('popover', 'auto');
+      lastCollapsedHeaderWidth = currentWidth;
+      if (wasOpen && typeof siteMenu.showPopover === 'function') {
+        try {
+          siteMenu.showPopover();
+        } catch {
+          // Ignore if already open or polyfill initializing
+        }
       }
-    });
-  });
+    }
 
-  // Handle URL hash on initial load (e.g. #projects or #experience)
-  const initialHash = window.location.hash.replace('#', '');
-  if (initialHash && document.getElementById(`tab-${initialHash}`)) {
-    switchTab(initialHash);
+    requestAnimationFrame(() => {
+      siteHeader.classList.remove('is-measuring');
+    });
   }
 
-  // Handle browser back/forward buttons
-  window.addEventListener('popstate', () => {
-    const hash = window.location.hash.replace('#', '') || 'home';
-    if (document.getElementById(`tab-${hash}`)) {
-      switchTab(hash);
-    }
-  });
+  if (siteMenu && menuButton) {
+    siteMenu.addEventListener('toggle', (event) => {
+      menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+    });
 
-  // 2. Mobile Menu Toggle
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      const icon = mobileToggle.querySelector('i');
-      if (navMenu.classList.contains('open')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-xmark');
+    siteMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!siteHeader.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
+          try {
+            siteMenu.hidePopover();
+          } catch {
+            // Ignore if closed
+          }
+        }
+      });
+    });
+  }
+
+  if (headerInner && siteMenu && typeof ResizeObserver !== 'undefined') {
+    const navObserver = new ResizeObserver(() => {
+      syncNavigationLayout();
+    });
+    navObserver.observe(headerInner);
+    navObserver.observe(siteMenu);
+    syncNavigationLayout();
+  } else {
+    syncNavigationLayout();
+  }
+
+  // Backward-compatible hash support (#tab-experience -> #experience)
+  if (window.location.hash.startsWith('#tab-')) {
+    const cleanId = window.location.hash.replace('#tab-', '#');
+    const target = document.querySelector(cleanId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', cleanId);
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 2. Scroll-Spy for Current Section (aria-current="page")
+  // ----------------------------------------------------------
+  const navLinks = Array.from(document.querySelectorAll('.site-menu .nav-link'));
+  const observedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  function setCurrentNav(sectionId) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') === `#${sectionId}`) {
+        link.setAttribute('aria-current', 'page');
       } else {
-        icon.classList.remove('fa-xmark');
-        icon.classList.add('fa-bars');
+        link.removeAttribute('aria-current');
       }
     });
   }
 
-  // 3. Typewriter Animation (Software Engineer & Data Science Roles)
+  if (observedSections.length > 0 && typeof IntersectionObserver !== 'undefined') {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setCurrentNav(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0.1, 0.35, 0.6]
+      }
+    );
+
+    observedSections.forEach((sec) => sectionObserver.observe(sec));
+  }
+
+  // ----------------------------------------------------------
+  // 3. Accessible Marquee Pause / Play Control
+  // ----------------------------------------------------------
+  const marqueeToggle = document.getElementById('marquee-toggle');
+  const marqueeViewport = document.getElementById('marquee-viewport');
+
+  if (marqueeToggle && marqueeViewport) {
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marqueeViewport.classList.toggle('is-paused');
+      marqueeToggle.textContent = paused ? 'Play' : 'Pause';
+    });
+  }
+
+  // ----------------------------------------------------------
+  // 4. Role Typewriter Animation (respects prefers-reduced-motion)
+  // ----------------------------------------------------------
   const typewriterElement = document.getElementById('typewriter');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const roles = [
     'Software Engineer & Data Science',
     'B.Tech Computer Engineering (CE)',
@@ -129,126 +175,128 @@ document.addEventListener('DOMContentLoaded', () => {
     'Data Science & Analytics',
     'LeetCode Problem Solver'
   ];
-  let roleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typingSpeed = 100;
 
-  function typeEffect() {
-    const currentRole = roles[roleIndex];
-    if (isDeleting) {
-      typewriterElement.textContent = currentRole.substring(0, charIndex - 1);
-      charIndex--;
-      typingSpeed = 45;
-    } else {
-      typewriterElement.textContent = currentRole.substring(0, charIndex + 1);
-      charIndex++;
-      typingSpeed = 90;
+  if (typewriterElement && !prefersReducedMotion) {
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let isDeleting = true;
+    let typingSpeed = 1600;
+
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        charIndex = Math.max(0, charIndex - 1);
+        typewriterElement.textContent = currentRole.substring(0, charIndex);
+        typingSpeed = 40;
+      } else {
+        charIndex = Math.min(currentRole.length, charIndex + 1);
+        typewriterElement.textContent = currentRole.substring(0, charIndex);
+        typingSpeed = 80;
+      }
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        isDeleting = true;
+        typingSpeed = 1800;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        typingSpeed = 350;
+      }
+
+      window.setTimeout(typeEffect, typingSpeed);
     }
 
-    if (!isDeleting && charIndex === currentRole.length) {
-      isDeleting = true;
-      typingSpeed = 1800;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      typingSpeed = 400;
-    }
-
-    setTimeout(typeEffect, typingSpeed);
+    window.setTimeout(typeEffect, typingSpeed);
   }
 
-  if (typewriterElement) {
-    typeEffect();
-  }
-
-  // 4. Project Category Filtering
+  // ----------------------------------------------------------
+  // 5. Project Category Filtering
+  // ----------------------------------------------------------
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      filterBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       const filterValue = btn.getAttribute('data-filter');
-
       projectCards.forEach((card) => {
         const categories = card.getAttribute('data-category') || '';
-        if (filterValue === 'all' || categories.includes(filterValue)) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.96)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
-        }
+        card.hidden = !(filterValue === 'all' || categories.includes(filterValue));
       });
     });
   });
 
-  // 5. Back to Top Button
+  // ----------------------------------------------------------
+  // 6. Back to Top Button
+  // ----------------------------------------------------------
   const backToTopBtn = document.getElementById('back-to-top');
-  window.addEventListener('scroll', () => {
-    if (backToTopBtn) {
-      if (window.scrollY > 300) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
-    }
-  });
-
   if (backToTopBtn) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        backToTopBtn.classList.toggle('visible', window.scrollY > 360);
+      },
+      { passive: true }
+    );
+
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
       });
     });
   }
 
-  // 6. One-Click Copy Email Feature
+  // ----------------------------------------------------------
+  // 7. One-Click Copy Email (Contact + Footer)
+  // ----------------------------------------------------------
+  async function copyEmailToClipboard(emailText, labelEl, defaultLabel) {
+    try {
+      await navigator.clipboard.writeText(emailText);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = emailText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    if (labelEl) {
+      labelEl.textContent = 'Copied!';
+      window.setTimeout(() => {
+        labelEl.textContent = defaultLabel;
+      }, 2200);
+    }
+  }
+
   const copyBtn = document.getElementById('copy-email-btn');
   const emailValue = document.getElementById('email-value');
   const copyStatus = document.getElementById('copy-status');
 
   if (copyBtn && emailValue && copyStatus) {
-    copyBtn.addEventListener('click', async () => {
-      const email = emailValue.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(email);
-        copyStatus.textContent = 'Copied!';
-        copyBtn.style.color = '#34d399';
-        copyBtn.style.borderColor = '#34d399';
-
-        setTimeout(() => {
-          copyStatus.textContent = 'Copy';
-          copyBtn.style.color = '';
-          copyBtn.style.borderColor = '';
-        }, 2200);
-      } catch (err) {
-        const textarea = document.createElement('textarea');
-        textarea.value = email;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-
-        copyStatus.textContent = 'Copied!';
-        setTimeout(() => {
-          copyStatus.textContent = 'Copy';
-        }, 2200);
-      }
+    copyBtn.addEventListener('click', () => {
+      copyEmailToClipboard(emailValue.textContent.trim(), copyStatus, 'Copy Email');
     });
   }
 
-  // 7. Direct Contact Form (Zero Database • Dispatches to sumitkeshri.1237373@gmail.com)
+  const footerCopyBtn = document.getElementById('footer-copy-btn');
+  const footerCopyText = document.getElementById('footer-copy-text');
+
+  if (footerCopyBtn && footerCopyText) {
+    footerCopyBtn.addEventListener('click', () => {
+      copyEmailToClipboard('sumitkeshri.1237373@gmail.com', footerCopyText, 'Copy Email');
+    });
+  }
+
+  // ----------------------------------------------------------
+  // 8. Direct Contact Form (FormSubmit Zero-DB Dispatch)
+  // ----------------------------------------------------------
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const submitBtn = document.getElementById('submit-btn');
@@ -256,25 +304,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnText = document.getElementById('btn-text');
   const btnSpinner = document.getElementById('btn-spinner');
 
-  // Reset form handler
-  if (resetFormBtn && contactForm) {
+  if (resetFormBtn && contactForm && formStatus) {
     resetFormBtn.addEventListener('click', () => {
       contactForm.reset();
-      if (formStatus) {
-        formStatus.style.display = 'none';
-        formStatus.className = 'form-status-box';
-      }
+      formStatus.hidden = true;
+      formStatus.className = 'form-status-box';
     });
   }
 
-  if (contactForm) {
+  if (contactForm && formStatus && submitBtn && btnText && btnSpinner) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      btnText.style.display = 'none';
-      btnSpinner.style.display = 'inline-block';
+      btnText.hidden = true;
+      btnSpinner.hidden = false;
       submitBtn.disabled = true;
-      formStatus.style.display = 'none';
+      formStatus.hidden = true;
       formStatus.className = 'form-status-box';
 
       const formData = {
@@ -291,153 +336,105 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            Accept: 'application/json'
           },
           body: JSON.stringify(formData)
         });
 
         const data = await response.json();
 
-        // Check if FormSubmit actually accepted and dispatched
         if (data.success === 'true' || data.success === true) {
           formStatus.className = 'form-status-box success';
           formStatus.innerHTML = `
-            <div class="status-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <div class="status-title">Message Sent Successfully!</div>
-            <p>Thank you, <strong>${formData.name}</strong>. Your message has reached Sumit's personal inbox (<code>sumitkeshri.1237373@gmail.com</code>). I will reply to you soon.</p>
+            <div class="status-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Message Sent Successfully!</div>
+            <p>Thank you, <strong>${escapeHtml(formData.name)}</strong>. Your message has been sent to <code>sumitkeshri.1237373@gmail.com</code>.</p>
             <div class="status-action">
-              <button type="button" class="btn btn-sm btn-secondary" id="send-another-btn">
-                <i class="fa-solid fa-rotate-left"></i> Send Another Message
-              </button>
+              <button type="button" class="btn btn-sm btn-outline-dark" id="send-another-btn">Send Another Message</button>
             </div>
           `;
-          formStatus.style.display = 'block';
+          formStatus.hidden = false;
           contactForm.reset();
 
           const sendAnotherBtn = document.getElementById('send-another-btn');
           if (sendAnotherBtn) {
             sendAnotherBtn.addEventListener('click', () => {
-              formStatus.style.display = 'none';
+              formStatus.hidden = true;
               document.getElementById('name').focus();
             });
           }
         } else if (data.message && data.message.toLowerCase().includes('activation')) {
-          // FormSubmit 1-time activation requirement
           formStatus.className = 'form-status-box warning';
           formStatus.innerHTML = `
-            <div class="status-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-            <div class="status-title">1-Time Email Activation Required</div>
-            <p style="margin-bottom: 0.5rem;">FormSubmit has sent an <strong>'Activate Form'</strong> verification link to <strong>sumitkeshri.1237373@gmail.com</strong>.</p>
-            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.75rem;">
-              👉 Please check your Gmail (Inbox or Spam) and click <em>'Activate Form'</em>. Once activated, every message from this website will deliver instantly!
-            </p>
+            <div class="status-title"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> 1-Time Email Activation Required</div>
+            <p>FormSubmit sent an activation link to <strong>sumitkeshri.1237373@gmail.com</strong>. Open Gmail and click <em>Activate Form</em> once.</p>
             <div class="status-action">
-              <a href="https://mail.google.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
-                <i class="fa-solid fa-envelope-open"></i> Open Gmail to Activate
-              </a>
-              <button type="button" class="btn btn-sm btn-secondary" id="send-another-btn">
-                <i class="fa-solid fa-rotate-left"></i> Reset Form
-              </button>
+              <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Open Gmail</a>
+              <button type="button" class="btn btn-sm btn-outline-dark" id="send-another-btn">Reset Form</button>
             </div>
           `;
-          formStatus.style.display = 'block';
+          formStatus.hidden = false;
 
           const sendAnotherBtn = document.getElementById('send-another-btn');
           if (sendAnotherBtn) {
             sendAnotherBtn.addEventListener('click', () => {
-              formStatus.style.display = 'none';
+              formStatus.hidden = true;
               contactForm.reset();
             });
           }
         } else {
           throw new Error(data.message || 'Submission failed');
         }
-      } catch (error) {
+      } catch {
         formStatus.className = 'form-status-box error';
         formStatus.innerHTML = `
-          <div class="status-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-          <div class="status-title">Direct Dispatch Notice</div>
-          <p style="margin-bottom: 0.5rem;">Network submission had an issue or is waiting for email activation.</p>
+          <div class="status-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Direct Dispatch Notice</div>
+          <p>Network submission encountered an issue. You can send directly using your mail client below.</p>
           <div class="status-action">
-            <a href="mailto:sumitkeshri.1237373@gmail.com?subject=${encodeURIComponent(formData._subject)}&body=${encodeURIComponent('Hi Sumit,\n\n' + formData.message + '\n\nFrom: ' + formData.name + ' (' + formData.email + ')')}" class="btn btn-sm btn-primary">
-              <i class="fa-solid fa-envelope"></i> Send Directly via Gmail / Mail App
-            </a>
-            <button type="button" class="btn btn-sm btn-secondary" id="send-another-btn">
-              <i class="fa-solid fa-rotate-left"></i> Reset Form
-            </button>
+            <a href="mailto:sumitkeshri.1237373@gmail.com?subject=${encodeURIComponent(formData._subject)}&body=${encodeURIComponent(`Hi Sumit,\n\n${formData.message}\n\nFrom: ${formData.name} (${formData.email})`)}" class="btn btn-sm btn-primary">Open Mail App</a>
+            <button type="button" class="btn btn-sm btn-outline-dark" id="send-another-btn">Reset Form</button>
           </div>
         `;
-        formStatus.style.display = 'block';
+        formStatus.hidden = false;
 
         const sendAnotherBtn = document.getElementById('send-another-btn');
         if (sendAnotherBtn) {
           sendAnotherBtn.addEventListener('click', () => {
-            formStatus.style.display = 'none';
+            formStatus.hidden = true;
             contactForm.reset();
           });
         }
       } finally {
-        btnText.style.display = 'inline-block';
-        btnSpinner.style.display = 'none';
+        btnText.hidden = false;
+        btnSpinner.hidden = true;
         submitBtn.disabled = false;
       }
     });
   }
 
-  // 8. Auto-update Current Year
+  // ----------------------------------------------------------
+  // 9. Current Year & Live Rajkot IST Clock
+  // ----------------------------------------------------------
   const yearElement = document.getElementById('current-year');
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // 9. Live Clock in Footer (Rajkot, India IST)
   function updateLiveTime() {
     const liveTimeEl = document.getElementById('live-time');
     if (!liveTimeEl) return;
     try {
       const now = new Date();
-      const options = {
+      liveTimeEl.textContent = now.toLocaleTimeString('en-US', {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: true
-      };
-      liveTimeEl.textContent = now.toLocaleTimeString('en-US', options);
-    } catch (e) {
-      const now = new Date();
-      liveTimeEl.textContent = now.toLocaleTimeString();
+      });
+    } catch {
+      liveTimeEl.textContent = new Date().toLocaleTimeString();
     }
   }
   updateLiveTime();
-  setInterval(updateLiveTime, 1000);
-
-  // 10. Footer Copy Email Button
-  const footerCopyBtn = document.getElementById('footer-copy-btn');
-  const footerCopyText = document.getElementById('footer-copy-text');
-  if (footerCopyBtn) {
-    footerCopyBtn.addEventListener('click', async () => {
-      const email = 'sumitkeshri.1237373@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch (err) {
-        const textarea = document.createElement('textarea');
-        textarea.value = email;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      if (footerCopyText) {
-        footerCopyText.textContent = 'Copied!';
-        footerCopyBtn.style.color = '#34d399';
-        footerCopyBtn.style.borderColor = '#34d399';
-        setTimeout(() => {
-          footerCopyText.textContent = 'Copy Email';
-          footerCopyBtn.style.color = '';
-          footerCopyBtn.style.borderColor = '';
-        }, 2200);
-      }
-    });
-  }
+  window.setInterval(updateLiveTime, 1000);
 });
