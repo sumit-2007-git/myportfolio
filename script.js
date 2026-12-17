@@ -177,57 +177,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ----------------------------------------------------------
-  // 4. Role Typewriter Animation (B.Tech CE & Full-Stack Developer cycling)
+  // 4. Role Typewriter Animation (Cycles Open Source, B.Tech CE, Full-Stack & Data Science)
   // ----------------------------------------------------------
   const typewriterElement = document.getElementById('typewriter');
   const roles = [
-    'Software Engineer & Data Science',
+    'Open Source Contributor',
     'B.Tech Computer Engineering (CE)',
-    'AICTE & IBM SkillsBuild Intern',
     'Full-Stack Web Developer',
-    'Data Science & Analytics',
-    'LeetCode Problem Solver'
+    'Software Engineer & Data Science',
+    '2x Hackathon Winner (TCS & byteXL)',
+    'Data Science & ML Enthusiast'
   ];
 
   if (typewriterElement) {
-    if (prefersReducedMotion) {
-      let idx = 0;
-      window.setInterval(() => {
-        idx = (idx + 1) % roles.length;
-        typewriterElement.textContent = roles[idx];
-      }, 3500);
-    } else {
-      let roleIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
-      let typingSpeed = 90;
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let isDeleting = true;
+    let typingSpeed = 1400;
 
-      function typeEffect() {
-        const currentRole = roles[roleIndex];
-        if (isDeleting) {
-          charIndex = Math.max(0, charIndex - 1);
-          typewriterElement.textContent = currentRole.substring(0, charIndex);
-          typingSpeed = 45;
-        } else {
-          charIndex = Math.min(currentRole.length, charIndex + 1);
-          typewriterElement.textContent = currentRole.substring(0, charIndex);
-          typingSpeed = 85;
-        }
-
-        if (!isDeleting && charIndex === currentRole.length) {
-          isDeleting = true;
-          typingSpeed = 1600;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          typingSpeed = 350;
-        }
-
-        window.setTimeout(typeEffect, typingSpeed);
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        charIndex = Math.max(0, charIndex - 1);
+        typewriterElement.textContent = currentRole.substring(0, charIndex);
+        typingSpeed = 42;
+      } else {
+        charIndex = Math.min(currentRole.length, charIndex + 1);
+        typewriterElement.textContent = currentRole.substring(0, charIndex);
+        typingSpeed = 78;
       }
 
-      typeEffect();
+      if (!isDeleting && charIndex === currentRole.length) {
+        isDeleting = true;
+        typingSpeed = 1550;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        typingSpeed = 320;
+      }
+
+      window.setTimeout(typeEffect, typingSpeed);
     }
+
+    window.setTimeout(typeEffect, 1200);
   }
 
   // ----------------------------------------------------------
@@ -458,4 +450,236 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateLiveTime();
   window.setInterval(updateLiveTime, 1000);
+
+  // ----------------------------------------------------------
+  // 10. Live GitHub Stats Hydration
+  // ----------------------------------------------------------
+  async function syncLiveGitHubStats() {
+    try {
+      const resp = await fetch('https://api.github.com/users/sumit-2007-git');
+      if (!resp.ok) return;
+      const profile = await resp.json();
+      if (typeof profile.public_repos === 'number' && profile.public_repos > 0) {
+        const repoLabel = `${profile.public_repos}+`;
+        ['stat-repos', 'hero-repo-count', 'hero-repo-count-inline'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = repoLabel;
+        });
+      }
+    } catch {
+      // Retain baseline verified counts gracefully when offline or rate-limited
+    }
+  }
+  syncLiveGitHubStats();
+
+  // ----------------------------------------------------------
+  // 11. In-Website Native <dialog> Certificate & Proof Viewer
+  // ----------------------------------------------------------
+  const proofModal = document.getElementById('proof-modal');
+  const proofImg = document.getElementById('proof-modal-img');
+  const proofIssuer = document.getElementById('proof-modal-issuer');
+  const proofTitle = document.getElementById('proof-modal-title');
+  const proofCaption = document.getElementById('proof-modal-caption');
+  const proofVerify = document.getElementById('proof-modal-verify');
+  const proofTabs = document.getElementById('proof-modal-tabs');
+  const proofCloseBtn = document.getElementById('proof-modal-close');
+  const proofDoneBtn = document.getElementById('proof-modal-done');
+
+  const PROOF_REGISTRY = {
+    'codec-cert': {
+      tabLabel: 'Certificate',
+      group: ['codec-cert', 'codec-lor'],
+      issuer: 'Codec Technologies India • ICAC & ISO 9001:2015',
+      title: 'Certificate of Completion — Data Analytics Training Program',
+      src: 'assets/certificates/codec-certificate.png',
+      alt: 'Codec Technologies Data Analytics Certificate of Completion awarded to Sumit Kumar',
+      caption: 'Issued 11/7/2026 to Sumit Kumar after completing the 1-month hybrid Data Analytics Internship & Training Program.',
+      verify: 'NCS ID: E19E86-0116588288923 • Signed by Dr. Anurag Shrivastava'
+    },
+    'codec-lor': {
+      tabLabel: 'Letter of Recommendation',
+      group: ['codec-cert', 'codec-lor'],
+      issuer: 'Codec Technologies India • Program Manager',
+      title: 'Letter of Recommendation (LOR)',
+      src: 'assets/certificates/codec-lor.jpg',
+      alt: 'Codec Technologies Letter of Recommendation for Sumit Kumar signed by Dr. Anurag Shrivastava',
+      caption: 'Official Letter of Recommendation highlighting exemplary work ethic, problem-solving abilities, and technical ownership.',
+      verify: 'NCS ID: E19E86-0116588288923 • Powai, Mumbai'
+    },
+    'ibm-cert': {
+      tabLabel: 'Training Certificate',
+      group: [],
+      issuer: 'IBM SkillsBuild • AICTE • BharatCares',
+      title: '6-Week Machine Learning & Applied AI Internship Certificate',
+      src: 'assets/certificates/ibm-certificate.jpg',
+      alt: 'IBM SkillsBuild, AICTE & BharatCares 6-Week ML & Applied AI Certificate awarded to Sumit Kumar',
+      caption: 'Awarded for completing the 6-week IBM SkillsBuild Machine Learning & Applied AI Internship Program 2026 (24 Aug – 30 Sep 2026).',
+      verify: 'Certificate ID: BHIBMML00047 • AICTE & BharatCares'
+    },
+    'inamigos-cert': {
+      tabLabel: 'Internship Certificate',
+      group: ['inamigos-cert', 'inamigos-appreciation', 'inamigos-lor'],
+      issuer: 'InAmigos Foundation (IAF) • CSR-1 Registered NGO',
+      title: 'Certificate of Internship — Data Analysis',
+      src: 'assets/certificates/inamigos-certificate.jpg',
+      alt: 'InAmigos Foundation Data Analysis Internship Certificate awarded to Sumit Kumar',
+      caption: 'Recognizes successful completion of the Data Analysis Internship from 25 Sep 2026 to 8 Oct 2026.',
+      verify: 'Issued 13/10/2026 • Regd: U85300CT2020NPL010641'
+    },
+    'inamigos-appreciation': {
+      tabLabel: 'Appreciation',
+      group: ['inamigos-cert', 'inamigos-appreciation', 'inamigos-lor'],
+      issuer: 'InAmigos Foundation (IAF)',
+      title: 'Certificate of Appreciation',
+      src: 'assets/certificates/inamigos-appreciation.jpg',
+      alt: 'InAmigos Foundation Certificate of Appreciation for Sumit Kumar',
+      caption: 'Certificate of Appreciation signed by HR Operations Lead Mr. Vignesh N for consistent dedication across social impact research deliverables.',
+      verify: 'Issued 13/10/2026 • 80G & CSR-1 Registered'
+    },
+    'inamigos-lor': {
+      tabLabel: 'CEO LOR',
+      group: ['inamigos-cert', 'inamigos-appreciation', 'inamigos-lor'],
+      issuer: 'InAmigos Foundation • Founder & CEO',
+      title: 'Letter of Recommendation (CEO Signed)',
+      src: 'assets/certificates/inamigos-lor.jpg',
+      alt: 'InAmigos Foundation Letter of Recommendation signed by Founder & CEO Mr. Govind Shukla',
+      caption: 'Direct recommendation from Founder & CEO Mr. Govind Shukla praising target completion, research precision, and professionalism.',
+      verify: 'Signed 13/10/2026 by Mr. Govind Shukla (Founder & CEO)'
+    },
+    'beeskilled-offer': {
+      tabLabel: 'Offer Letter',
+      group: [],
+      issuer: 'BeeSkilled • AICTE & MSME Registered',
+      title: 'Internship Offer Letter — Data Science with Python',
+      src: 'assets/certificates/beeskilled-offer.jpg',
+      alt: 'BeeSkilled AICTE & MSME Registered Data Science with Python Internship Offer Letter for Sumit Kumar',
+      caption: 'Official AICTE & MSME registered internship letter (26/09/2026 – 07/11/2026) in Data Science with Python, Scikit-Learn & EDA.',
+      verify: 'Issued 26/09/2026 • Signed by Harpinder Singh'
+    },
+    'tcs-cert': {
+      tabLabel: 'TCS Certificate',
+      group: ['tcs-cert', 'tcs-stage'],
+      issuer: 'Tata Consultancy Services (TCS) • Academic Alliances Group',
+      title: 'TCS Tech Day 2026 — Certificate of Appreciation',
+      src: 'assets/hackathons/tcs-certificate.png',
+      alt: 'Tata Consultancy Services Certificate of Appreciation awarded to Sumit Kumar for TCS Tech Day 2026',
+      caption: 'Recognized for outstanding performance, innovation, creativity, and winning 1st Place at TCS Technology Day 2026 Hackathon (SmartLab AI).',
+      verify: 'Signed by Dr. KM Suceendran • Head, Academic Alliances Group, TCS'
+    },
+    'tcs-stage': {
+      tabLabel: 'Stage Award Photo',
+      group: ['tcs-cert', 'tcs-stage'],
+      issuer: 'TCS Tech Day 2026 • Marwadi University',
+      title: '1st Place Stage Presentation & Jury Recognition',
+      src: 'assets/hackathons/tcs-stage-photo.png',
+      alt: 'Sumit Kumar receiving TCS Tech Day 2026 1st Place recognition on stage',
+      caption: 'Live award ceremony after pitching Use Case 42: Smart Lab Slot Booking System (Ollama LLM, Tesseract OCR & OpenCV telemetry).',
+      verify: '1st Place Hackathon Winner • Marwadi University x TCS'
+    },
+    'bytexl-cert': {
+      tabLabel: 'Runner-Up Certificate',
+      group: ['bytexl-cert', 'bytexl-winners'],
+      issuer: 'byteXL • HacXLerate 2026 National Hackathon',
+      title: 'Certificate of First Runner-Up — Team SOLUTION',
+      src: 'assets/hackathons/bytexl-certificate.png',
+      alt: 'byteXL HacXLerate 2026 Certificate of First Runner-Up awarded to Sumit Kumar',
+      caption: 'Awarded to Sumit Kumar (Team SOLUTION) for securing 1st Runner-Up (2nd Place among 880+ teams) with AI Content Creator Marketplace at T-Hub, Hyderabad.',
+      verify: 'Issued 25/10/2026 • Signed by Karun Tadepalli (CEO, byteXL)'
+    },
+    'bytexl-winners': {
+      tabLabel: '₹50,000 Winners Proof',
+      group: ['bytexl-cert', 'bytexl-winners'],
+      issuer: 'byteXL Official Winners Release',
+      title: '1st Runner-Up Official Winners Showcase (₹50,000 Prize)',
+      src: 'assets/hackathons/bytexl-winners-card.jpg',
+      alt: 'byteXL official 1st Runner-Up winners slide showing Team SOLUTION with ₹50,000 prize cheque',
+      caption: 'Official byteXL HacXLerate 2026 Grand Finale announcement featuring Team SOLUTION from Marwadi University receiving the ₹50,000 prize cheque.',
+      verify: 'Problem Statement by Kampus.VC • Prize: ₹50,000'
+    }
+  };
+
+  let lastFocusedTrigger = null;
+
+  function renderProofDocument(proofId) {
+    const item = PROOF_REGISTRY[proofId];
+    if (!item || !proofModal || !proofImg) return;
+
+    proofIssuer.textContent = item.issuer;
+    proofTitle.textContent = item.title;
+    proofImg.src = item.src;
+    proofImg.alt = item.alt;
+    proofCaption.textContent = item.caption;
+    if (proofVerify) {
+      proofVerify.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${escapeHtml(item.verify)}</span>`;
+    }
+
+    if (proofTabs) {
+      if (Array.isArray(item.group) && item.group.length > 1) {
+        proofTabs.innerHTML = '';
+        item.group.forEach((sibId) => {
+          const sib = PROOF_REGISTRY[sibId];
+          if (!sib) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `proof-switch-btn${sibId === proofId ? ' active' : ''}`;
+          btn.textContent = sib.tabLabel;
+          btn.addEventListener('click', () => renderProofDocument(sibId));
+          proofTabs.appendChild(btn);
+        });
+        proofTabs.hidden = false;
+      } else {
+        proofTabs.hidden = true;
+        proofTabs.innerHTML = '';
+      }
+    }
+  }
+
+  function openProofModal(proofId, triggerEl) {
+    if (!proofModal || !PROOF_REGISTRY[proofId]) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+    renderProofDocument(proofId);
+    if (typeof proofModal.showModal === 'function') {
+      proofModal.showModal();
+    } else {
+      proofModal.setAttribute('open', '');
+    }
+    if (proofCloseBtn) proofCloseBtn.focus();
+  }
+
+  function closeProofModal() {
+    if (!proofModal) return;
+    if (typeof proofModal.close === 'function' && proofModal.open) {
+      proofModal.close();
+    } else {
+      proofModal.removeAttribute('open');
+    }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll('.proof-trigger[data-proof]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openProofModal(trigger.getAttribute('data-proof'), trigger);
+    });
+  });
+
+  if (proofCloseBtn) {
+    proofCloseBtn.addEventListener('click', closeProofModal);
+  }
+  if (proofDoneBtn) {
+    proofDoneBtn.addEventListener('click', closeProofModal);
+  }
+  if (proofModal) {
+    proofModal.addEventListener('click', (event) => {
+      if (event.target === proofModal) {
+        closeProofModal();
+      }
+    });
+    proofModal.addEventListener('cancel', () => {
+      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+        lastFocusedTrigger.focus();
+      }
+    });
+  }
 });
